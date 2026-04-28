@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Overcooked: Salad Rush</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>🥗 Mini Overcooked: Salad Rush</h1>
+      <p class="subtitle">Turn-based kitchen game. Take ingredients, chop, and serve every customer.</p>
+
+      <section class="setup card">
+        <h2>Game Setup</h2>
+        <div class="grid">
+          <label>Customers
+            <input id="customersInput" type="number" min="1" value="3" />
+          </label>
+          <label>Lettuce in basket
+            <input id="lettuceBasketInput" type="number" min="0" value="12" />
+          </label>
+          <label>Tomato in basket
+            <input id="tomatoBasketInput" type="number" min="0" value="5" />
+          </label>
+          <label>Cucumber in basket
+            <input id="cucumberBasketInput" type="number" min="0" value="5" />
+          </label>
+        </div>
+        <button id="startBtn">Start New Game</button>
+      </section>
+
+      <section class="play-area">
+        <canvas id="gameCanvas" width="980" height="480" aria-label="Kitchen game canvas"></canvas>
+
+        <div class="side-panels">
+          <section class="card">
+            <h3>Actions (1 action = 1 turn)</h3>
+            <div class="actions">
+              <button data-action="take-lettuce">Take Lettuce</button>
+              <button data-action="take-tomato">Take Tomato</button>
+              <button data-action="take-cucumber">Take Cucumber</button>
+              <button data-action="chop-lettuce">Chop Lettuce</button>
+              <button data-action="chop-tomato">Chop Tomato</button>
+              <button data-action="chop-cucumber">Chop Cucumber</button>
+              <button data-action="serve">Serve Salad</button>
+            </div>
+            <p id="message" class="message">Press <strong>Start New Game</strong> to begin.</p>
+          </section>
+
+          <section class="card frames">
+            <h3>Saved Frames</h3>
+            <div class="frame-controls">
+              <button id="prevFrameBtn">◀ Prev</button>
+              <button id="nextFrameBtn">Next ▶</button>
+            </div>
+            <img id="framePreview" alt="Saved frame preview" />
+            <p id="frameLabel">No frames yet.</p>
+            <div class="frame-controls">
+              <button id="downloadFrameBtn">Download Current Frame PNG</button>
+              <button id="downloadLogBtn">Download Frame Log JSON</button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
